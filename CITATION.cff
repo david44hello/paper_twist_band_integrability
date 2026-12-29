@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you cite this preprint, please use the metadata below."
+title: "One Circle Bi-Lipschitz Conjugate to an Irrational Rotation Makes a Foliated Analytic Exact Twist Map Analytically Integrable Nearby"
+type: article
+authors:
+  - family-names: "Goel"
+    given-names: "Dave"
+    orcid: "https://orcid.org/0009-0008-7568-1943"
+version: "v1"
+date-released: 2026-12-29
+doi: "10.5281/zenodo.25770069"
+repository-code: "https://github.com/david44hello/paper_twist_band_integrability"

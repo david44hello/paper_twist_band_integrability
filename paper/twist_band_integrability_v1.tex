@@ -1,0 +1,1452 @@
+
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={One Circle Bi-Lipschitz Conjugate to an Irrational Rotation Makes a Foliated Analytic Exact Twist Map Analytically Integrable Nearby},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\id}{\mathrm{id}}
+
+\title[Analytic integrability from one bi-Lipschitz conjugacy]{One Circle Bi-Lipschitz Conjugate to an Irrational Rotation Makes a Foliated Analytic Exact Twist Map Analytically Integrable Nearby}
+\author{Dave Goel}
+\subjclass[2020]{Primary 37E40; Secondary 37J35, 37J40, 70H08}
+\keywords{exact twist maps, invariant graphs, action-angle coordinates, bi-Lipschitz conjugacy, small divisors}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25770070}{December 29, 2026, 22:00 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/DXPWG.TPNSG}{mathpreprints.org/DXPWG.TPNSG}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Let a real analytic exact symplectic positive twist map preserve each graph
+of a continuous foliation of an open band. We prove that an irrational
+leaf has a neighborhood with analytic action-angle coordinates if and
+only if its base dynamics is bi-Lipschitz conjugate to a rotation.
+There is no arithmetic restriction on the rotation number.
+In particular, if the foliation has a locally bi-Lipschitz
+parametrization by graphs, it admits analytic action-angle
+coordinates throughout the band.
+Outside a set of rotation numbers of Hausdorff dimension at most
+one half, a bi-Lipschitz conjugacy on a single continuous
+invariant graph implies that the graph and
+the conjugacy are analytic, even without a surrounding foliation.
+The proof first obtains square-integrable curvature on a single graph
+by comparing opposite secants. In a filled band an iteration at the scale of a
+convergent denominator then uses the nearby periodic graphs to
+remove the small divisors.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/DXPWG.TPNSG}{mathpreprints.org/DXPWG.TPNSG} and \href{https://github.com/david44hello/paper_twist_band_integrability/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-29, 22:00 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25770070}{doi:10.5281/zenodo.25770070} (latest \href{https://doi.org/10.5281/zenodo.25770069}{25770069}) \textperiodcentered{} \href{https://github.com/david44hello/paper_twist_band_integrability/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_twist_band_integrability/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+Exact area-preserving twist maps of the cylinder are the discrete-time
+models of Hamiltonian systems with two degrees of freedom. For a real
+analytic strictly convex table of positive curvature the billiard map, away from
+grazing, is an example. Near an invariant circle such a map is as
+simple as possible when it has analytic action-angle coordinates.
+Every nearby orbit then lies on an invariant circle, and the map turns that
+circle by a fixed angle.
+
+Take a real analytic exact positive twist map, and suppose we only know that a band
+is filled by invariant graphs that depend continuously on a parameter. Do such coordinates exist? Near a rational circle
+they do, by a theorem of Chen \cite{Joint}. Near an irrational circle small
+divisors appear. We show that it is enough to know one thing
+about that one circle, namely that its dynamics is conjugate to a
+rotation by a bi-Lipschitz map (Theorem~\ref{thm:main}). If the foliation itself has a locally
+bi-Lipschitz parametrization, the coordinates exist on the whole band (Corollary~\ref{cor:band}). The rotation number may
+be any irrational number, and no further regularity of the neighboring circles is
+assumed. We also treat a single invariant graph
+without a surrounding foliation. There a bi-Lipschitz
+conjugacy is automatically analytic, outside a set of rotation numbers of
+Hausdorff dimension at most one half (Theorem~\ref{thm:single}).
+
+This paper builds on the work of Arnaud \cite{Arnaud}, Arnaud and
+Zavidovique \cite{AZ}, Chen \cite{Analytic,Joint} and OpenAI
+\cite{Phase,Collar}, as described after each statement and in the proofs. The new
+ingredients are an energy estimate that gives a square-integrable second
+derivative of a single invariant graph, an iteration at the scale of a convergent
+denominator that starts from an irrational circle, and the arithmetic
+result for a single graph.
+
+\subsection*{Setting and results}
+Use $\TT=\RR/(2\pi\ZZ)$ and canonical coordinates $(x,p)$ on the cylinder.
+Let $F$ be a real analytic exact symplectic twist diffeomorphism
+on a neighborhood of an open band foliated continuously by invariant
+graphs over $\TT$. We take the positive sign $\partial_p F_1>0$,
+use a lift isotopic to the identity and write the local generating
+function in the convention
+\[
+ (x,p)\mapsto(X,P),\qquad p=L_1(x,X),\quad P=-L_2(x,X),\quad L_{12}>0 .
+\]
+Here $F=(F_1,F_2)$, and subscripts of $L$ denote partial derivatives.
+Thus $L$ is periodic under simultaneous translation by $2\pi$.
+We work near compact subbands, where the twist makes $(x,X)$
+coordinates and exactness supplies this single-valued generating
+function. A graph is always a continuous graph over $\TT$.
+The base dynamics of an invariant graph, also called its base successor, is the
+increasing homeomorphism that $F$ induces on the base coordinate
+$x\in\TT$. Its step is the rotation number of the chosen lift, measured in
+radians per iterate.
+A step $\alpha\in\RR$ is irrational when $\alpha/(2\pi)\notin\mathbb Q$.
+A filled band means that every graph of the foliation is individually
+invariant. We call these graphs the leaves, and we identify a leaf with the
+function $\gamma$ whose graph $p=\gamma(x)$ it is.
+
+\begin{theorem}\label{thm:main}
+Let the base dynamics of one leaf with irrational step
+$\alpha$ be conjugate to $y\mapsto y+\alpha$ by an increasing
+bi-Lipschitz circle homeomorphism. Then on an open subband about
+that leaf there are real analytic coordinates $(y,t)$ in which
+the leaves are $t=\mathrm{constant}$ and the map is
+$(y,t)\mapsto(y+t,t)$. The base projection is an increasing
+analytic diffeomorphism on each such circle.
+In canonical analytic coordinates $(y,I)$ the same map is
+$(y,I)\mapsto(y+\omega(I),I)$ with $\omega'(I)>0$ and
+$t=\omega(I)$.
+Conversely, if such coordinates exist near a leaf, then its base dynamics is
+bi-Lipschitz conjugate to a rotation.
+\end{theorem}
+
+We call coordinates $(y,I)$ as in the theorem analytic action-angle coordinates.
+
+Once we have the coordinates $(y,t)$, in which the area form is
+$J(t)\,\dd y\wedge\dd t$ with $J>0$ (Section~\ref{sec:finish}, where
+$J=\det D\Phi$), the choice $\dd I=J(t)\,\dd t$ gives the canonical coordinates.
+The converse follows by restricting the coordinates.
+Even if one merely has a regular analytic parametrization of the foliation
+conjugating the map, the base derivative cannot vanish on a leaf.
+A vertical tangent would map to a nonvertical one by twist, and
+the graph property makes the base derivatives nonnegative.
+More explicitly, a regular vertical tangent vector would have
+images with opposite horizontal signs under $DF$ and $DF^{-1}$,
+which is impossible for the consistently oriented parametrizations.
+
+Chen \cite{Joint} obtains such coordinates $(y,t)$ near every leaf with rational step.
+The arithmetic issue at an irrational step concerns the width of
+such charts as the periods tend to infinity. Neither a bound on the
+derivatives of the given conjugacy beyond bi-Lipschitz regularity
+nor uniform data on nearby irrational leaves are assumed here.
+
+\begin{corollary}\label{cor:band}
+Suppose the foliation admits a parametrization
+$(x,c)\mapsto(x,\gamma_c(x))$ that is locally bi-Lipschitz.
+Then the whole band admits analytic action-angle coordinates.
+For this conclusion on an open subband about a given leaf $\gamma$
+it suffices that a sequence of distinct leaves $\gamma_j$ converge
+uniformly to it with a fixed finite constant $C$ satisfying
+\[
+ \sup_x|\gamma_j(x)-\gamma(x)|
+ \le C\inf_x|\gamma_j(x)-\gamma(x)|.
+\]
+\end{corollary}
+\begin{proof}
+For the local assertion normalize area on each region between the
+graphs of $\gamma_j$ and $\gamma$ to a probability, as in
+\cite[equation (7) and Lemma 2.1]{AZ}. These measures are invariant and the
+densities of their base projections relative to normalized length
+are between $1/C$ and $C$. A weak limit is supported on the chosen
+leaf and has the same bounds for its base projection. Integrating
+this density gives a bi-Lipschitz change of base coordinate making
+the dynamics an increasing length-preserving homeomorphism, hence
+a rotation. Use Theorem~\ref{thm:main} or, at rational steps,
+\cite{Joint}.
+
+The first hypothesis gives this comparison on every compact subband.
+Normalize each local chart by choosing $y=0$ above $x=0$.
+The phase adjustment is analytic by the inverse function theorem.
+These normalized charts agree on overlaps because an increasing
+conjugacy on an irrational circle is unique up to translation, and
+irrational leaves are dense by the order argument below. This gives
+a global chart. Its area coefficient depends only on $t$ by invariance
+and density. Integrating that coefficient in $t$ gives an action variable.
+\end{proof}
+
+Arnaud and Zavidovique \cite[Corollary 1.5 and \S6.3]{AZ} obtain
+continuous action-angle coordinates, a $C^1$ lamination and
+leafwise $C^1$ conjugacies under Lipschitz integrability for
+symplectic twist maps. The area argument above gives the bi-Lipschitz
+conjugacy on each leaf directly. The analytic conclusion uses both exact
+invariance of the filled band and analyticity of the map.
+For billiards with an analytic strictly convex boundary of positive
+curvature, one can use the ordinary length generating function in
+scaled arclength coordinates away from grazing. The conclusion here
+is local to the band and makes no assertion of its extension to grazing.
+
+\begin{theorem}\label{thm:single}
+Let $\alpha\in\RR$ admit constants $c>0$, $2\le\tau<\infty$
+and arbitrarily large positive integers $Q$ for which
+\[
+ \operatorname{dist}(n\alpha,2\pi\ZZ)
+        \ge \frac{c}{Q(1+n/Q)^\tau}\qquad(n\in\ZZ,\ n\ge1).
+\]
+Such a step is irrational, and the set of steps that admit no such
+constants has Hausdorff dimension at most $1/2$. Let a real analytic
+exact symplectic positive twist map, defined on a neighborhood of a
+continuous graph over $\TT$, leave this graph invariant, and let its base
+dynamics be conjugate to $y\mapsto y+\alpha$ by an increasing
+bi-Lipschitz circle homeomorphism. Then the graph and the conjugacy
+are real analytic. No neighboring invariant graphs are required.
+\end{theorem}
+
+For a single invariant graph Arnaud \cite[Corollary 4]{Arnaud}
+already proves $C^1$ regularity of the graph and of the conjugacy
+under the bi-Lipschitz assumption, even for a $C^1$ twist map.
+We give a direct proof with a square-integrable second derivative
+of the graph in our setting and use that extra estimate in
+both theorems.
+
+\subsection*{Idea of the proof}
+Let $V$ be a lift that conjugates the rotation by the step $t$ to the
+base dynamics of an invariant graph. Such lifts satisfy a second-order
+difference equation $E_t(V)=0$, the discrete Euler--Lagrange equation of the
+generating function. At a regular solution with positive derivative, its linearization in a variation $V'w$ takes a difference
+of $w$, multiplies it by a positive coefficient and takes another difference. To invert a
+difference we divide the $n$th Fourier coefficient by a number of
+modulus $|e^{\ii nt}-1|$, and without an arithmetic condition on $t$
+these divisors can be arbitrarily small. The proof has four steps.
+
+\emph{Regularity} (Section~\ref{sec:geometry}). We compare the secants of the graph
+over the increments $h$ and $-h$. Since the map twists, the deviation of each secant from
+the tangent, suitably normalized, satisfies an equation that contains its square with a
+coefficient whose sign is opposite to that of $h$. We integrate both equations over the circle and
+subtract them. The leading term is the same in both and cancels, and the two squares add up. This bounds
+the second derivative of the graph in $L^2$.
+
+\emph{Smoothing} (Section~\ref{sec:smoothing}). Let $Q$ be the denominator of a
+convergent of $\alpha/(2\pi)$. We smooth the given conjugacy at the scale $s=1/Q$. The
+error in the equation is then a difference of a function $A$ plus a remainder $R$, where
+$A=o(s^2)$ in $L^2$ and $R=o(s^3)$ in $L^1$. The function $A$
+requires one inversion of a difference and $R$ requires two.
+
+\emph{Resonances} (Section~\ref{sec:scaled}). For complex steps within a distance
+of order $s^2$ from $\alpha$, the divisors of a few modes vanish at nearby rational steps. With a frequency
+cutoff $KQ$, where $K\ge2$ is an integer, there are only $O(K^2)$ such modes. At those rational steps the periodic graphs of the
+filled band show that the coefficients to be divided also vanish, up to
+quadratically small errors. For the second division we use the same information
+for the first derivative in the step. After the resonant values are
+subtracted, each inversion costs one factor $Q$, up to polynomial losses in $K$ and in the inverse
+of the scaled loss of width. The corrections of $V$ are therefore small compared with $s$, and a
+Newton iteration makes the error smaller than any prescribed power of $s$.
+
+\emph{Convergence} (Section~\ref{sec:finish}). This is a sufficiently good start for an analytic
+iteration, although the widths of its domains tend to zero with $s$. The limit is an
+analytic family of invariant circles. Area preservation shows that it is a chart, and
+the uniqueness of the periodic graphs, together with continuity, identifies its circles with the given ones.
+
+For a single graph (Section~\ref{sec:single}) no periodic graphs are assumed nearby.
+The step stays fixed, and the arithmetic condition of Theorem~\ref{thm:single} bounds the cost of
+both inversions directly. The dimension of the exceptional set follows from continued fractions.
+
+\subsection{The periodic data}
+We recall the order argument of \cite[\S1]{Analytic} and
+\cite[``Setup'']{Joint}. The lifted successors on the base are increasing
+circle homeomorphisms and strictly ordered by twist. Rotation varies
+continuously and monotonically. Strictly ordered lifts $f<g$ cannot
+have the same irrational rotation. Indeed, take a nondecreasing
+degree-one semiconjugacy $h$ from $g$ to translation by the common step.
+Then $h(g(x))-h(f(x))\ge0$ has integral zero against an invariant
+probability of $f$, by the translation number formula. On its support
+the intervals $[f(x),g(x)]$ would therefore lie in plateaux of $h$.
+Only finitely many such plateaux have the required positive minimum
+length, whereas the projected orbit in the support would have
+infinitely many distinct images.
+
+If the rotation were constant and rational on an interval of leaves,
+there would be an open subband on which the
+corresponding iterate fixes almost every point by area recurrence
+on compact subbands. Indeed on each circle only periodic points
+can recur for that iterate. The iterate would be the identity
+throughout this subband, contradicting strict order of the lifted
+iterates. Hence rotation varies strictly. At step $2\pi l/q$,
+approach the graph from both sides. The lifted $q$th base iterate
+minus $x+2\pi l$ has opposite strict signs on the two sides, so
+vanishes identically on the graph. In particular a trajectory in
+the band with this lifted base return lies on that unique graph and
+returns in momentum as well.
+
+\subsection{Notation and starting point}
+Let $V_0$ denote the lift of the given conjugacy, from the rotation to the base, $\gamma$
+the momentum graph and $f$ its base successor. Write $T_t$ for
+translation of the argument $y$ by $t$, $\Delta_t=T_t-1$,
+$\nabla_t=1-T_{-t}$. A prime means differentiation in $y$.
+For a trial degree-one lift $V=V(y,t)$ set
+\[
+ \begin{split}
+ E=E_t(V)&=V'\{L_1(V,T_tV)+L_2(T_{-t}V,V)\},\\
+ a=a_t(V)&=V'(T_t V')L_{12}(V,T_tV).
+ \end{split}
+\]
+The phase mean $\av{E}$ vanishes by differentiating the mean action
+under translation, first on the real domain and then by the identity theorem.
+For periodic functions $\|\cdot\|_p$ denotes the supremum of normalized
+horizontal $L^p$ norms on the stated strip over all stated parameters.
+A row is a horizontal line $\Im y=\mathrm{const}$ in the strip.
+
+Our starting point is the two-division construction of
+OpenAI \cite[Proposition 3.3 and Lemmas 3.4--3.5]{Collar},
+\cite[\S4]{Phase}, in the interior form of Chen \cite{Joint}.
+In particular the use of nearby periodic graphs to construct
+compatible first jets is theirs. The difficulty is to start with a
+roughly parametrized irrational leaf. First we prove a regularity
+estimate for a single graph, without a filled band. We then smooth
+and keep the equation in the form $E=\nabla_t A+R$. On the scale
+$s=1/Q$ of a convergent denominator we need only
+$\|A\|_2=o(s^2)$ and $\|R\|_1=o(s^3)$. The two terms have different
+numbers of divisions left to perform. We retain this distinction
+through the nonlinear changes of phase and the rational jet
+construction, until the errors meet the polynomial smallness
+requirement for the final analytic iteration.
+\section{Regularity of one graph}\label{sec:geometry}
+
+We first use only the invariant graph at step $\alpha$. Write
+$\gamma$ for its momentum as a function of the base coordinate and
+$f$ for the successor on the base, so that
+\[
+    f(V_0(y))=V_0(y+\alpha),\qquad
+    P(y)=(V_0(y),\gamma(V_0(y))),\qquad F(P(y))=P(y+\alpha).
+\]
+We use lifts throughout. Sobolev regularity of a degree-one lift
+refers to its periodic displacement.
+
+\begin{lemma}\label{lem:graph}
+If $V_0$ is increasing and bi-Lipschitz and $\alpha/(2\pi)$ is
+irrational, then $\gamma,f\in W^{2,2}(\TT)$ and $V_0$ is $C^1$
+with everywhere positive derivative.
+\end{lemma}
+
+\begin{proof}
+Put $T=T_\alpha$ and $\Delta=T-1$. The identity
+$\gamma(V_0)=L_1(V_0,TV_0)$ gives a Lipschitz graph.
+At almost every $y$, derivatives of $P$ exist at all
+$y+j\alpha$, $j\in\ZZ$. Write $k=V_0'$ at these points and fix
+$0<m\le k\le M$. Use the frame
+\[
+                   e=P',\qquad n=(0,1/k).
+\]
+The frame has determinant one and is uniformly bounded with
+bounded inverse. Since $DF(P)e=Te$ and $F$ preserves area,
+the matrix from this frame to the next is
+\[
+       \begin{pmatrix}1&b\\0&1\end{pmatrix},
+       \qquad b=\frac{\partial_p F_1(P)}{k\,Tk}.
+\]
+Positive twist gives a uniform positive lower bound for $b$.
+
+\paragraph{Secants with opposite increments.}
+For either sign of small $h\ne0$ write
+\[
+             P(y+h)-P(y)=u_h e(y)+v_h n(y).
+\]
+Suppress the subscript $h$ temporarily. We have $|u|\asymp |h|$
+with $u$ of the same sign as $h$, and $v=O(|h|)$. By Taylor
+expansion,
+\[
+             \Delta v=O(h^2),\qquad \Delta u=bv+O(h^2).
+\]
+For $N=\lceil |h|^{-1/2}\rceil$ sum the second identity along
+the first $N$ iterates. Using $T^jv=v+O(jh^2)$ in this sum gives
+$|v|\le C(|h|/N+Nh^2)=O(|h|^{3/2})$.
+
+Set $D_h=v/u^2$. Let $(d,c)$ be the coordinates of
+$D^2F(P)[e,e]/2$ in the next frame. The quadratic expansion gives
+\begin{align*}
+  \Delta v &=c u^2+O(|h|^3(1+|D_h|)),\\
+  \Delta u &=u^2(b D_h+d)+O(|h|^3(1+|D_h|)).
+\end{align*}
+Indeed the terms omitted cost $O(|uv|+v^2+|h|^3)$.
+Expanding $(v+\Delta v)/(u+\Delta u)^2$ now gives
+\begin{equation}\label{eq:secants}
+   \Delta D_h=c-2b u_h D_h^2
+         +O(|h|(1+|D_h|))+O(|h|^{3/2}D_h^2).
+\end{equation}
+Here $|\Delta u/u|\le C|h|(1+|D_h|)=O(|h|^{1/2})$ and
+$h^2|D_h|^3=O(|h|^{3/2}D_h^2)$. All bounds hold uniformly on
+the full measure set of frames above.
+
+Integrate \eqref{eq:secants} in $y$ for $h>0$ and subtract the
+integrated identity for $-h$. The left sides vanish by translation
+and the two $c$ terms cancel. The two squares occur with the
+same sign since $u_h>0>u_{-h}$. Their coefficients in absolute
+value are bounded below by a positive multiple of $h$.
+Absorbing the last errors and using Young's inequality on the
+linear terms gives
+\begin{equation}\label{eq:curvaturebound}
+                   \int_{\TT}(D_h^2+D_{-h}^2)\,dy\le C .
+\end{equation}
+
+\paragraph{Changing the horizontal increment.}
+Put $x=V_0(y)$ and $\ell=V_0(y+h)-V_0(y)$. Then
+\[
+     D_h=k^3\,\frac{\gamma(x+\ell)-\gamma(x)-\ell\gamma'(x)}
+                         {\ell^2}.
+\]
+Integrate \eqref{eq:curvaturebound} over $r/(2M)<h<3r/m$.
+For every $y$ the range of $\ell$ contains $[r,2r]$. Both
+changes of variables, first from $h$ to $\ell$ and then from
+$y$ to $x$, have bounded Jacobians and inverses. It follows that
+\[
+ \frac1r\int_r^{2r}\int_{\TT}
+ \left|\frac{\gamma(x+\ell)-\gamma(x)-\ell\gamma'(x)}{\ell^2}
+ \right|^2 dx\,d\ell\le C .
+\]
+Select increments $\ell\downarrow0$ with bounded $L^2$ norms
+of these quotients. Their distributional limit is $\gamma''/2$
+by moving the translation and derivative onto a smooth test
+function. Weak compactness gives $\gamma\in W^{2,2}$ and hence
+$f(x)=F_1(x,\gamma(x))$ also belongs to $W^{2,2}$.
+
+\paragraph{Continuous speed.}
+The derivative $f'$ is now continuous, and it is strictly positive
+since $f$ is bi-Lipschitz. Put $\phi=(\log f')\circ V_0$.
+We have $\phi=T\log k-\log k$ almost everywhere. Define $S_j$
+for $j\in\ZZ$ by $S_0=0$ and $S_{j+1}-S_j=T^j\phi$.
+These continuous functions are uniformly bounded almost everywhere
+by the identity for $\phi$, hence everywhere.
+The bounded lower semicontinuous function $B=\sup_{j\in\ZZ} S_j$
+satisfies $TB=B-\phi$. Its pointwise oscillation is upper
+semicontinuous and invariant under the irrational rotation. It
+vanishes at some point by the Baire theorem, so minimality makes
+it zero everywhere. Thus $B$ is continuous. By ergodicity
+$\log k+B$ is constant almost everywhere. Integrating the positive
+continuous representative of $k$ proves the assertion about $V_0$.
+\end{proof}
+
+\section{Smoothing the conjugacy}\label{sec:smoothing}
+
+\begin{lemma}\label{lem:smooth}
+For all sufficiently small $s>0$ there is a real analytic lift $V$
+with $V-y$ a trigonometric polynomial of degree at most $1/s$.
+On $|\Im y|\le s$ it satisfies, uniformly,
+\[
+       V(y)=V_0(\Re y)+O(s),\qquad V'(y)=k(\Re y)+o(1).
+\]
+At $t=\alpha$ there are real-symmetric holomorphic periodic
+functions $A,R$ on this strip, with zero means, such that
+\begin{equation}\label{eq:smoothed}
+ E_\alpha(V)=\nabla_\alpha A+R,\qquad
+               \|A\|_2=o(s^2),\qquad \|R\|_1=o(s^3).
+\end{equation}
+The real parts of $V'$, $a_\alpha(V)$ and their reciprocals are
+bounded below by a positive constant and their moduli are
+uniformly bounded.
+\end{lemma}
+
+\begin{proof}
+Take a real even Schwartz kernel $K$ whose Fourier transform
+$\int K(a)e^{-\ii a\xi}\,da$ is smooth, supported in $[-1,1]$
+and equal to one near zero. Thus $\int K=1$ and all moments of
+positive integer order vanish. Set
+\[
+                   V(y)=\int_{\RR} K(a)V_0(y+sa)\,da .
+\]
+The convolution preserves the affine part and has the indicated
+frequency cutoff. For real $y,v$, evaluation at $y+\ii v$ uses
+the kernel $K(a-\ii v/s)$ against the same real input. These
+kernels decay faster than any power uniformly for $|v|\le s$,
+by Fourier inversion and integration by parts. Since $k$ is
+continuous by Lemma~\ref{lem:graph}, this gives both uniform
+estimates. The last assertion follows by positive twist and
+compactness.
+
+\paragraph{The real successor error.}
+Write $T=T_\alpha$ and $\delta=TV-f(V)$ on the real axis. We claim
+\begin{equation}\label{eq:successorerror}
+        \|\delta\|_{L^2(\TT)}=o(s^2),\qquad
+        \|\delta'\|_{L^2(\TT)}=O(s).
+\end{equation}
+Indeed, $TV$ is the convolution of $f(V_0)$ with the same kernel.
+Let $W=V_0(y+sa)-V(y)$. Then $|W|\le Cs(1+|a|)$ and
+$\int K(a)W\,da=0$. Each map $V+\tau W$, $0\le\tau\le1$,
+has derivative bounded above and below by positive constants
+uniformly in $a,s,\tau$. Composition with any of these maps is
+therefore bounded on periodic $L^2$ with a common bound.
+Expand $f(V+W)$ to first order with integral remainder. The
+linear term integrates to zero, so Minkowski's inequality gives
+a bound $Cs^2\|f''\|_{L^2(\TT)}$ for the error. For smooth $f$
+the error is $o(s^2)$ since $W/s\to a k(y)$ uniformly in $y$ for
+fixed $a$, and $\int a^2K(a)\,da=0$. Approximating the periodic
+part of $f$ in $W^{2,2}$ proves the first estimate. Differentiation
+gives
+\[
+   \delta'=\int_{\RR} K(a) k(y+sa)
+                   \big(f'(V+W)-f'(V)\big)\,da .
+\]
+Integrating $f''$ along the same segments gives the second bound
+in \eqref{eq:successorerror}.
+
+\paragraph{Separation of the errors.}
+On the real axis put
+\[
+ A_0=V'L_{12}(V,f(V))\delta,\qquad
+ R_0=E_\alpha(V)-\nabla_\alpha A_0 .
+\]
+On the edge from $V$ to $TV$ we have
+\[
+ V'\big(L_1(V,TV)-\gamma(V)\big)= A_0+O(\delta^2).
+\]
+The identity $L_2(x,f(x))=-\gamma(f(x))$ gives
+$L_{12}(x,f(x))+(L_{22}(x,f(x))+\gamma'(f(x)))f'(x)=0$.
+Using $TV'=f'(V)V'+\delta'$ we obtain
+\begin{align*}
+ (TV')\big(L_2(V,TV)+\gamma(TV)\big)
+    &=-A_0+O(|\delta\,\delta'|+\delta^2)\\
+    &\quad +(TV')\big(\gamma(TV)-\gamma(f(V))
+                              -\gamma'(f(V))\delta\big).
+\end{align*}
+Since $\gamma''\in L^2$, Cauchy--Schwarz gives a $1/2$-H\"older
+bound on $\gamma'$. Thus the last line costs
+$O(\|\delta\|_{L^2(\TT)}^{3/2})=o(s^3)$ in $L^1$. The other
+remainders cost $o(s^3)$ by \eqref{eq:successorerror}. Shifting
+the second identity back one edge and adding cancels the momenta.
+Hence $\|A_0\|_{L^2(\TT)}=o(s^2)$ and
+$\|R_0\|_{L^1(\TT)}=o(s^3)$.
+
+\paragraph{Analytic rows.}
+Let $\Pi_s$ be a Fourier multiplier with symbol $\chi(sn)$ at
+frequency $n$, for a real even smooth function $\chi$ equal to
+one on $[-12,12]$ and zero outside $[-24,24]$. This maps real-axis
+$L^p$ boundedly into horizontal $L^p$ for $|\Im y|\le s$,
+$1\le p\le\infty$. Indeed the kernel is a periodization of the
+scaled inverse transform, with uniformly bounded absolute integral
+on those rows. Set
+\[
+ A=\Pi_s A_0-\av{A_0},\qquad
+ R=\Pi_s R_0+(1-\Pi_s)E_\alpha(V).
+\]
+The Euler mean is zero by translating both ends in the mean
+action. Thus both means vanish and the identity in
+\eqref{eq:smoothed} follows by commutation with translations.
+
+To bound the last tail put $V_b$ equal to the same smoothing at
+scale $\sqrt{s}$. The difference $V-V_b$ is a trigonometric
+polynomial of degree at most $1/s$ and is $O(\sqrt{s})$ on the
+$s$ strip. Expand each partial of $L$ in the Euler expression
+at the pair from $V_b$ through degree seven in these differences,
+keeping the factor $V'$ unchanged. The remainder on the $s$ strip
+is $O(s^4)$ even after applying $1-\Pi_s$, using the real-axis
+kernel along each horizontal row. Each Taylor coefficient is
+periodic, holomorphic and uniformly bounded on the $\sqrt{s}$
+strip by the fixed analytic neighborhood of the original graph.
+Truncating its Fourier series at $1/s$ costs
+$O(s^{-1/2}\exp(-c/\sqrt{s}))$ on the $s$ strip. The products
+that remain, including $V'$, have degree at most $9/s$ and are
+killed by $1-\Pi_s$. This proves the required estimates.
+\end{proof}
+\section{Iteration at a convergent denominator}\label{sec:scaled}
+
+We prove the following starting estimate for the final iteration.
+Throughout, the parameter and phase neighborhoods are complex.
+All lifts are real on the real domain.
+
+\begin{proposition}\label{prop:scaled}
+Fix any positive integer $m$. For arbitrarily large convergent
+denominators $Q$ of $\alpha/(2\pi)$, put $s=1/Q$. There is a
+holomorphic lift $V$ on
+\[
+            |\Im y|<c s,\qquad |t-\alpha|<c s^2
+\]
+such that $\|E_t(V)\|_\infty\le s^m$ on the same domain, taking
+a smaller common constant $c$ if needed for the shifts.
+Here $c>0$ is independent of $Q$. The displacement $V-y$ is bounded,
+and $V',a$ and their reciprocals have bounded modulus and uniformly
+positive real part. The real states lie in a fixed compact subband,
+and the pairs of arguments are in a fixed analytic neighborhood of
+the original real pairs, with a uniform margin.
+\end{proposition}
+
+\subsection{Starting the parameter disk}
+
+Start with the lift of Lemma~\ref{lem:smooth} at $\alpha$.
+Write $a_0(y)=L_{12}(V_0(y),V_0(y+\alpha))k(y)k(y+\alpha)$
+with $k=V_0'$. This is continuous and positive. Choose real
+trigonometric polynomials $Z$ with
+\[
+         1+\Delta_\alpha Z\longrightarrow
+         \frac{1}{a_0\av{1/a_0}}
+\]
+uniformly on the circle. Approximate the right side minus one by
+mean-zero trigonometric polynomials and invert the nonzero
+multipliers individually. Let the index increase so slowly with $Q$
+that the same convergence holds to the real trace at $\Re y$ on
+each strip of width $O(s)$ and $\|Z\|_\infty+\|Z'\|_\infty=o(1/s)$
+there. This is possible by taking each fixed polynomial first.
+
+Set $e=t-\alpha$, $g(y)=y+e Z(y)$, $|e|<s^2/10$, and replace $V$ by
+$V\circ g$. We verify on a smaller strip of width a fixed positive
+multiple of $s$ that
+\begin{equation}\label{eq:startpair}
+ E_t(V\circ g)=\nabla_t A_1+R_1,\qquad
+                 \|A_1\|_2=o(s^2),\qquad \|R_1\|_1=o(s^3).
+\end{equation}
+In the following calculation $V$ without composition still denotes
+the initial lift. Its first derivative tends uniformly to the
+continuous real trace, so $V''=o(1/s)$ on smaller strips by Cauchy
+after subtracting a local constant. The same derivative estimate
+holds for $a_\alpha(V)$. The forward neighbor is displaced from
+$g(y)+\alpha$ by
+\[
+ B(y)=e(1+\Delta_t Z(y))
+      =e(1+\Delta_\alpha Z(y))+o(s^2),
+ \qquad \|B\|_\infty=O(s^2),\quad \|B'\|_\infty=o(s).
+\]
+The backward displacement is $-T_{-t}B$. Expand the two partials
+at the old neighbors. The quadratic errors are $o(s^3)$ since the
+second derivatives in the neighboring phases are $o(1/s)$.
+Writing $A,R$ for the initial errors and $a=a_\alpha(V)$ gives
+\[
+ E_t(V\circ g)=g'\big\{ \nabla_t(A\circ g+(a\circ g)B)
+                       +R\circ g\big\}+o_{L^1}(s^3).
+\]
+Indeed changing $g(y)-\alpha$ to $g(y-t)$ costs
+$O(s^2)\|A'\|_2=o(s^3)$ for $A$ and $o(s^3)$ for $a$ multiplied by $B$.
+The composition estimates used here follow also from the local
+submean bounds in Section~\ref{sec:norms}. Moving $g'$ inside the difference costs $o(s^3)$ in
+$L^1$ since $\nabla_t g'=T_{-t} B'$. Finally
+$g'(a\circ g)B=e/\av{1/a_0}+o(s^2)$ uniformly.
+Subtract this constant in phase from the flux. This proves
+\eqref{eq:startpair}, including the uniform margins of the proposition.
+
+\subsection{Norms and losses for one step}\label{sec:norms}
+
+Use rectangular domains $|\Im y|<r s,\ |t-\alpha|<d s^2$, with
+$r,d$ bounded above and below by fixed positive constants and
+$d\le1/10$. Assume the stated margins and
+\begin{equation}\label{eq:pair}
+ E=\nabla_t A+R,\qquad \|A\|_2\le s^2\epsilon,\quad
+ \|R\|_1\le s^3\epsilon,\qquad 0<\epsilon<1 .
+\end{equation}
+All the functions are holomorphic and $\av{R}=0$.
+Fix a loss $\eta$ in each of $r$ and $d$, smaller than a tenth
+of their lower bounds. Let $K\ge 2$ be an integer and $N=KQ$.
+In the step $O_*(b)$ denotes a bound $C(K+\eta^{-1})^B b$
+for fixed $C$ and $B$, allowed to change finitely many times.
+We assume
+\[
+    K\eta\ge C_0\log(1/\epsilon),\qquad
+    C_0(K+\eta^{-1})^{B_0}\epsilon\le 1,\qquad
+    s(K+\eta^{-1})^{B_0}\le 1/C_0
+\]
+for sufficiently large fixed constants.
+Each of the finitely many successive restrictions in one step may
+use a small fixed fraction of the total loss. We describe the
+nesting in the division argument below. A shift by $t$ consumes at
+most $s^2/10$ of phase width. A $y$ derivative costs $O_*(1/s)$ and
+a $t$ derivative $O_*(1/s^2)$ in any of our norms by Cauchy.
+In particular, there is no loss of a power of $Q$ in a scaled
+parameter derivative $s^2\partial_t$.
+
+Here are two local bounds used repeatedly. For $p=1,2$ and
+$h$ a fixed small fraction of $\eta s$, the submean inequality gives
+\[
+ |B(z)|^p\le C h^{-2}\int_{|w-z|<h}|B(w)|^p\,\dd\mathrm{area}(w).
+\]
+Taking the supremum over displacements at most $h/2$ on the left
+and doubling the radius on the right shows, by integration along
+a horizontal row, that such compositions preserve the $L^p$ bound
+up to a constant. The supremum bound costs $O_*(s^{-1/p})$.
+For $c_1Q\le q\le 2KQ$ and a primitive step $t_0=2\pi l/q$,
+\begin{equation}\label{eq:sample}
+ \left(q^{-1}\sum_{j=0}^{q-1}
+ \sup_{|v|\le h/2}|B(y+jt_0+v)|^p\right)^{1/p}
+                  \le O_*(\|B\|_p)
+\end{equation}
+on a smaller strip. Indeed the enlarged disks have overlap at
+most $C(1+qh)$, and $qh$ is bounded below by a constant times
+$\eta$. The same statements for suprema require no integration.
+
+\subsection{The effect of a phase change}
+
+Write $g=\id+w$, $D=\Delta_t w$ and assume
+\begin{equation}\label{eq:ws}
+       \|w\|_\infty=O_*(s\epsilon),\qquad
+       \|D\|_2=O_*(s^2\epsilon).
+\end{equation}
+We have
+\begin{equation}\label{eq:quad}
+ E_t(V\circ g)=\nabla_t(A+aD+X)+R+Y,\qquad
+ \|X\|_2=O_*(s^2\epsilon^2),\quad
+ \|Y\|_1=O_*(s^3\epsilon^2).
+\end{equation}
+This is a finite change version of the weighted linearization in
+\cite[``Setup'', (1)]{Joint}. To verify it, put a minus subscript for
+$T_{-t}$. The arguments on the two sides of $g(y)$ are displaced
+in phase by $D,-D_-$. Taylor expansion gives
+\[
+ E_t(V\circ g)=g'\{E\circ g+(a\circ g)D
+       -a(g(y)-t)D_-+O_*(s^{-1}(|D|^2+|D_-|^2))\}.
+\]
+Here we used the bound on $V''$ and all displacements are smaller
+than the available margins. Replacing $g(y)-t$ by $g(y-t)$
+in $a$ and in the backward term of $\nabla_t A$ costs
+$O_*(s^3\epsilon^2)$ in $L^1$, by Cauchy--Schwarz applied to
+$D_-$ with $A'$ and to $D_-^2$ with the uniform bound on $a'$.
+With $J=A\circ g+(a\circ g)D$ we obtain
+\[
+ E_t(V\circ g)=\nabla_t(g'J)+g'(R\circ g)
+      -(g'-g'_-)\,J_- +O_{*,L^1}(s^3\epsilon^2).
+\]
+Use $g'-g'_-=D'_-$, $\|D'\|_2=O_*(s\epsilon)$ and
+$\|J\|_2=O_*(s^2\epsilon)$. Taking $X=g'J-A-aD$ and using
+$\|g'-1\|_\infty=O_*(\epsilon)$ and Cauchy for the changes of
+argument proves \eqref{eq:quad}. All bounds hold also for
+$s^2\partial_t X,s^2\partial_t Y$ on slightly smaller disks
+when \eqref{eq:ws} holds there with a margin.
+
+\subsection{Rational compatibility at the scaled norms}
+
+Take any reduced $t_0=2\pi l/q$ in the parameter disk with a
+margin $\eta s^2/10$, $q\le 2N$. Then $q\ge Q/4$. In fact for
+$0<|n|\le Q/4$ the comparison with a convergent $2\pi p/Q$
+gives distance of $n\alpha$ from $2\pi\ZZ$ at least
+$(3/4)2\pi/Q$, and a change by at most $s^2/10$ in step
+cannot cancel it. We construct a local phase change $w$ satisfying
+\eqref{eq:ws} such that $E_t(V\circ(\id+w))$ vanishes to first
+order, including the value and the derivative, at $t_0$.
+This is the compatibility argument of \cite[``One step'']{Joint}
+with a different Dirichlet estimate and nonlinear control.
+
+\paragraph{Fixed endpoints.}
+At $t_0$ evaluate the coefficients along $y+jt_0$. For vectors
+write $D_j=w_{j+1}-w_j$ with $w_0=w_q=0$, and
+$\nabla B_j=B_j-B_{j-1}$ at interior indices. Use normalized
+discrete norms with divisor $q$. The system
+\[
+                  \nabla(aD)+\nabla B+C=0
+\]
+has a unique solution with
+\begin{equation}\label{eq:dir}
+ \|D\|_2\le C_2(\|B\|_2+q\|C\|_1),\qquad
+ \|w\|_\infty\le q\|D\|_2 .
+\end{equation}
+Indeed integrate once and choose the constant for zero sum of $D$,
+using $\Re\sum 1/a_j\ge c_2 q$. The same estimates hold on
+cycles for $C$ of zero sum and $w$ of zero mean. In the cycle case
+the bound on $w$ follows by subtracting its mean.
+
+For the actual stationary equations take the nodes
+$V(y+jt_0+w_j,t_0)$ and multiply each interior Euler equation
+by $V'(y+jt_0+w_j,t_0)$. In the ball
+\[
+        \max\{s^{-1}\|w\|_\infty,s^{-2}\|D\|_2\}\le u
+\]
+with $u$ small compared to the width loss, these equations are
+\[
+ \nabla(aD+A+X)+R+Y=0,\quad
+ \|X\|_2\le O_*(s^2(\epsilon u+u^2)),\quad
+ \|Y\|_1\le O_*(s^3(\epsilon u+u^2)).
+\]
+Indeed the previous expansion applies at the nodes without the
+factor $g'$. Use \eqref{eq:sample} also for the displaced
+coefficients. In particular $X_j$ is the change in $A_j+a_jD_j$
+from moving its base phase by $w_j$, and $Y$ contains the change
+of $R$, the mismatch of the two backward arguments, and the
+quadratic neighbor terms. All these bounds hold for complex
+increments. The displacement margins hold since
+$|D_j|\le 2\|w\|_\infty$.
+
+Use \eqref{eq:dir} on the linear part, moving the errors to the
+right. In the displayed scaled norm the image of zero is bounded
+by $P\epsilon$ for a fixed polynomial $P$ in $K+\eta^{-1}$, using
+$q s\le 2K$. The difference from that image is bounded by
+$O_*(\epsilon u+u^2)$. On the ball of radius $2P\epsilon$ the
+derivative of that difference is $O_*(\epsilon)$ by the
+one-dimensional Cauchy estimate on complex lines using the
+doubled ball. This proves contraction and holomorphic dependence
+on $y$, with real symmetry.
+
+\paragraph{Rephasing.}
+On the real axis the resulting path starts in the band and
+returns in base with displacement $2\pi l$. By the periodic
+data above it lies on the unique periodic graph and closes also
+in momentum. In the $V$ coordinate its nodes
+$y_j=y+jt_0+w_j(y)$ are iterates of $y_1$. Consequently
+\[
+          G(y)=y+q^{-1}\sum_{j=0}^{q-1} w_j(y)
+\]
+satisfies $G(y_1)=G(y)+t_0$. It differs from the identity by
+$O_*(s\epsilon)$, with derivative difference $O_*(\epsilon)$
+on a smaller strip. Its inverse $g=\id+w$ exists there after
+another restriction by contraction. The lift $V\circ g$ solves
+the exact equation by the identity theorem, from the real circle.
+For this $w$ the estimate on $\Delta_{t_0}w$ in \eqref{eq:ws}
+requires the discrete norm, not the largest node error. Indeed
+\[
+        (\Delta_{t_0}w)(y+jt_0)=D_j(g(y))
+\]
+by the conjugacy, with the $D$ on the right from the chain with fixed endpoints.
+Square, average over $j$ and integrate on a horizontal line.
+The uniform discrete bound at the complex initial phase $g(y)$
+gives exactly the required $L^2$ estimate.
+
+\paragraph{First jet.}
+First hold this $w$ independent of $t$ in a disk of radius
+$\eta s^2/30$ about $t_0$. Then \eqref{eq:ws} persists since
+$\|w'\|_\infty=O_*(\epsilon)$. By \eqref{eq:quad} the scaled
+derivative $s^2\partial_t E_t(V\circ g)$ at $t_0$ has the form
+$\nabla_{t_0} B+C$ with bounds $O_*(s^2\epsilon)$ in $L^2$
+and $O_*(s^3\epsilon)$ in $L^1$, respectively. Differentiation
+of the shift itself puts $s^2 T_{-t_0}(A+aD+X)'$ into $C$,
+with the stated bound.
+
+This derivative has zero cyclic mean. Indeed, at an exact lift $W$
+and with any assigned derivative $\dot W$, direct differentiation,
+as in \cite[``Setup'', (1)]{Joint}, gives
+\[
+       \partial_t E_t(W)=
+       \nabla_t\{a_t(W)(1+\Delta_t(\dot W/W'))\}.
+\]
+In particular $C$ has zero cyclic mean. Solve
+$\nabla_{t_0}(a_{t_0}(V\circ g)\Delta_{t_0} z)
+=-\nabla_{t_0}B-C$ by the cyclic inverse in \eqref{eq:dir}.
+The real part bounds persist for the new coefficient by
+\eqref{eq:ws} and Cauchy. The zero-mean choice along each
+cycle gives a single holomorphic function by uniqueness under
+cyclic shifts. Sampling and \eqref{eq:dir} give
+$\|z\|_\infty=O_*(s\epsilon)$ and
+$\|\Delta_{t_0}z\|_2=O_*(s^2\epsilon)$, the latter again by
+averaging over the cycle before integrating. Assign
+$s^2\partial_t w=g' z$ at $t_0$. The induced change in the
+scaled lift derivative is $(V\circ g)'z$, as required.
+The product $g'z$ satisfies the same two bounds as $z$ since
+$\|\Delta_{t_0}g'\|_2=O_*(s\epsilon)$.
+Realize this jet by the affine function of $t$ on the small disk.
+The shift change is again controlled by the spatial derivative.
+Thus \eqref{eq:ws} holds there, and with
+$G_1=A+a\Delta_t w$ the two jets at $t_0$ satisfy
+\begin{equation}\label{eq:compatible}
+       \nabla_t G_1+R=-\nabla_t X-Y
+                  \quad\text{in value and first derivative}.
+\end{equation}
+Here $X$ and $Y$ and their scaled derivatives have the quadratic
+bounds of \eqref{eq:quad}. These jets can be chosen separately
+at each rational parameter.
+
+\subsection{Two scaled Fourier divisions}
+
+The use of the first jets to justify the second division follows
+\cite[``One step'', ``Divisions'']{Joint}, \cite[\S4]{Phase} and
+\cite[Lemmas 3.4--3.5]{Collar}.
+We need estimates independent of $Q$ after accounting for exactly
+one factor $Q$ per inverse. In particular we do not sum $O(Q)$
+individual interpolation errors.
+
+Let $S$ be a smooth even Fourier multiplier $\chi(n/N)$, equal to
+one through $N$ and zero from $2N$ on, $0\le\chi\le1$.
+It is uniformly bounded in the horizontal norms by periodization.
+After a fixed fraction of the spatial loss, $1-S$ costs at most
+$O_*(e^{-c_3 K\eta})$ in the same norms. Indeed decompose
+$1-S$ into differences of successive doubled cutoffs. For positive
+frequencies use an input row lower by $c_4\eta s$ and for negative
+frequencies an input row higher by that amount. In a block at scale
+$M$ the rescaled smooth multiplier is supported on $1\le|\xi|\le4$
+and includes $e^{-c_4\eta s M|\xi|}$. Its inverse Fourier transform
+has integral norm at most $C(1+\eta s M)^2 e^{-c_4\eta s M}$,
+by bounding the symbol and two derivatives. Periodize and sum
+over $M=2^jN$. We may arrange that the exponential above is
+at most $\epsilon^2$ by the choice of $C_0$.
+
+Let $\mathcal D$ be $\nabla_t$ or $\Delta_t$ with multiplier
+$m_n=1-e^{-\ii nt}$ or $e^{\ii nt}-1$. For a mean-zero input $B$
+write
+\begin{equation}\label{eq:division}
+ U_n(t)=\chi(n/N)\frac{B_n(t)-I_n}{m_n(t)},\qquad 0<|n|<2N.
+\end{equation}
+All other coefficients are zero. Subtract $I_n=B_n(t_n)$
+if there is a zero $t_n$ in the designated intermediate disk,
+and zero otherwise. There is at most one such zero per mode, as
+$Ks$ is small. The first division uses intermediate radius
+$(d-\eta/4)s^2$ and output radius $(d-\eta/3)s^2$.
+The second uses $(d-2\eta/3)s^2$ and $(d-3\eta/4)s^2$ respectively.
+Here and below disks are centered at $\alpha$.
+The inputs will be available with a further margin of at least
+$\eta s^2/20$ around the intermediate disk. All subtractions remove
+the singularity in that mode and preserve real symmetry.
+
+There are only $O_*(1)$ indices requiring subtraction. To see this,
+split the retained range into blocks of at most $\lfloor Q/4\rfloor$
+consecutive indices. In each block the points $n\Re t$ modulo
+$2\pi$ are separated by $c_5/Q$ by the convergent comparison.
+An index with a zero in the original disk has $n\alpha$ within
+$O(K/Q)$ of $2\pi\ZZ$. This proves the count. Moreover, on an
+output disk, for indices without subtraction
+\begin{equation}\label{eq:grid}
+                    \sum |m_n(t)|^{-2}\le O_*(Q^2).
+\end{equation}
+Indeed there is a lower bound $c_6\eta/Q$ even for the closest
+point in each block. For $|n|\le Q/4$ use the direct comparison,
+and otherwise use the distance to the excluded zeros and
+$|\Im(nt)|\le 2K s$. For the other points sum reciprocal squares
+by separation. For each subtracted mode the difference quotient
+in \eqref{eq:division} costs $O_*(Q)$ on the supremum of that
+coefficient by Cauchy and $|n|\ge Q/4$, using
+$|m_n(t)|\ge c_7|n||t-t_n|$. These arguments apply on each
+horizontal row, including its Fourier weights.
+
+By Parseval and the coefficient bound by the $L^1$ norm,
+\eqref{eq:grid} gives $\|U\|_2\le O_*(Q\|B\|_1)$.
+By Cauchy--Schwarz on the Fourier sum it also gives
+$\|U\|_\infty\le O_*(Q\|B\|_2)$. The subtracted modes obey the
+same bounds by their count and the difference quotient estimate.
+
+\paragraph{First division.}
+Use $B=-R$ and $\mathcal D=\nabla_t$, calling the result $H$.
+At every included zero, \eqref{eq:compatible} gives
+$R_n(t_n)=-Y_n(t_n)$, bounded on each retained horizontal row
+with its Fourier weight by $O_*(s^3\epsilon^2)$. Thus
+\[
+         \|H\|_2\le O_*(s^2\epsilon),\qquad
+         \|\nabla_t H+R\|_1\le O_*(s^3\epsilon^2)
+\]
+by the tail estimate and the count. Set
+\[
+ B=\frac{H-A+C}{a},\qquad
+ C=-\frac{\av{(H-A)/a}}{\av{1/a}} .
+\]
+Then $\av{B}=0$ and $\|B\|_2\le O_*(s^2\epsilon)$.
+
+\paragraph{Testing the second division.}
+Fix a rational $t_0$ at any included zero for the second
+division, and take the local $w$ from the compatibility argument.
+We claim at that parameter that
+\begin{equation}\label{eq:testing}
+      \|H-G_1+\av{G_1}\|_2\le O_*(s^2\epsilon^2).
+\end{equation}
+For each retained nonzero mode, using the first multiplier,
+\[
+ m_n(H_n-\chi(n/N)(G_1)_n)
+        =\chi(n/N)(m_n X_n+Y_n-I_n)
+\]
+in value and first derivative, with $I_n$ from the first division
+of $-R$. If $m_n(t_0)\ne0$, the reciprocal squares sum to
+$O_*(Q^2)$ since the nonzero grid residues modulo $q$ repeat at most
+$1+4N/q$ times and $Q/4\le q\le 2N$. Estimate $X$ directly in
+$L^2$ and use the $L^1$ bound on $Y$ and the individual interpolation
+bounds for the other terms. If $m_n(t_0)=0$, differentiate
+the identity. The derivative of the constant $I_n$ vanishes, and
+$|m_n'(t_0)|=|n|\ge Q/4$. Hence the contribution besides $X$ in
+each such mode has size at most
+$O_*(s^3\epsilon^2/(s^2 Q))=O_*(s^2\epsilon^2)$ with row weight.
+There are $O_*(1)$ such modes. The tail of $G_1$ satisfies the
+required bound by smooth truncation. This proves \eqref{eq:testing}.
+Since $(G_1-A)/a=\Delta_{t_0}w$ has zero mean, the choice of $C$
+now gives
+\[
+                  \|B-\Delta_{t_0}w\|_2\le O_*(s^2\epsilon^2).
+\]
+In particular every coefficient to be subtracted from $B$ in the
+second division is of this size, with row weight.
+
+\paragraph{Update.}
+Apply \eqref{eq:division} with $\mathcal D=\Delta_t$ to $B$,
+calling the resulting global correction $v$. We have
+\[
+    \|v\|_\infty\le O_*(s\epsilon),\qquad
+    \|\Delta_t v-B\|_2\le O_*(s^2\epsilon^2).
+\]
+Use \eqref{eq:quad} with $w=v$. The new pair for $V\circ(\id+v)$
+can be taken to be
+\[
+        A_{\rm new}=a(\Delta_t v-B)+X,\qquad
+        R_{\rm new}=\nabla_t H+R+Y .
+\]
+Their norms satisfy \eqref{eq:pair} with $\epsilon$ replaced by
+$O_*(\epsilon^2)$. The new remainder $R_{\rm new}$ has zero mean by the
+Euler mean identity. The lift changes by $O_*(s\epsilon)$ and
+its derivative by $O_*(\epsilon)$.
+
+We now fix the order of the restrictions. All rational compatibility estimates use the
+original coefficients on their small parameter disks and the
+first third of the spatial loss. Up to another third of
+the spatial loss is used through \eqref{eq:testing}, including the tails,
+and the final third for the second division and the update. Within
+each part there are only finitely many successive restrictions,
+independent of all parameters and of the number of tested
+rationals. The first output disk contains the second intermediate
+disk with more than the required margin. This accounts for all
+uses of Cauchy, shifts and composition.
+
+\subsection{Iteration}
+Start with a fixed small $\epsilon_0$ in \eqref{eq:startpair},
+possible for sufficiently large $Q$. Choose
+\[
+ \epsilon_j=\epsilon_0^{(3/2)^j},\qquad \eta_j=\eta_0 2^{-j},
+ \qquad K_j=\left\lceil C_0\eta_j^{-1}\log(1/\epsilon_j)\right\rceil ,
+\]
+where $2\eta_0$ is a small fraction of the two original scaled
+widths. Then $K_j+\eta_j^{-1}\le C(1+\log(1/\epsilon_0))3^j$.
+With $\epsilon_0$ sufficiently small all polynomial losses are
+absorbed by $\epsilon_j^{-1/2}$, and the sum of the first derivative
+changes can be made arbitrarily small. This keeps all fixed margins.
+Stop at the first $\epsilon_j\le s^{m+2}$. Up to this time
+$K_j+\eta_j^{-1}$ is bounded by a fixed power of $\log Q$ for
+large $Q$, so the smallness assumption involving $s$ also holds.
+Finally convert the $L^2,L^1$ estimates to suprema on a slightly
+smaller strip by the local bounds, at costs $O(s^{-1/2})$ and
+$O(s^{-1})$ respectively. This proves Proposition~\ref{prop:scaled}.
+\section{Completion of the chart}\label{sec:finish}
+
+We use Chen's interior iteration \cite[``One step'' and ``Convergence and interpretation'']{Joint},
+based on the rational compatibility and buffered divisions of
+\cite[Proposition 3.3 and Lemmas 3.4--3.5]{Collar} and
+\cite[Proposition 4.3 and Lemmas 4.4--4.5]{Phase}.
+We detail the estimates because both initial widths now tend to zero
+and derivatives of the initial lift beyond the first spatial derivative
+need not have fixed bounds. At the end we recover the Jacobian from
+the equation itself.
+
+\subsection*{A uniform step}
+Use widths $0<d<S/4<1/4$ about $\alpha$, a loss $0<\delta<d/100$,
+and the domains
+\[
+ D_j^\nu=\{ |t-\alpha|<d-j\delta,\quad
+       |\Im y|<S-j\delta-\nu|\Im t|\},\qquad
+ Y_j=\{|\Im y|<S-j\delta\}.
+\]
+Take $\nu=0,1/2,1$. Write
+\[
+ \partial=T_{t/2}-T_{-t/2},\qquad b=T_{-t/2}a_t(V).
+\]
+Thus $\partial(b\partial w)=\nabla_t(a_t(V)\Delta_t w)$.
+The trial lifts are real-symmetric on $D_0^0$ with $V-y$ bounded.
+We use fixed upper bounds on the moduli and positive lower bounds on
+the real parts of $V',1/V'$ there and of $b,1/b$ on $D_0^{1/2}$.
+We keep a fixed margin for the action arguments in their analytic
+domain and for the real states in the filled band.
+
+Suppose $\sup_{D_0^1}|E|\le\epsilon<1$. Take $N\ge1$ with
+$e^{-N\delta}\le\epsilon$, put $P=1+N+\delta^{-1}$ and write
+$O_P(r)$ for a bound $CP^B r$, with fixed constants allowed to
+increase finitely often. Under a smallness condition $CP^B\epsilon<1$
+we will obtain a correction $U$ satisfying
+\begin{equation}\label{eq:finish-step}
+ \sup_{D_{20}^0}(|U|+|U'|)=O_P(\epsilon),\qquad
+ \sup_{D_{20}^1}|E_t(V+U)|=O_P(\epsilon^2).
+\end{equation}
+The constants depend only on the indicated fixed bounds and margins.
+A polydisk of radius $\delta/4$ at any point of $D_{j+1}^\nu$
+lies in $D_j^\nu$. Thus a fixed number of derivatives in either
+variable costs only powers of $P$ after one such loss. For the lift
+we apply this to its periodic displacement.
+
+\paragraph{Data at rational steps.}
+Differentiating the Euler expression gives
+\[
+ D_V E[V'w]=(Ew)'+\partial(b\partial w),\qquad
+ \dot E_*=\partial\{b_*(1+\partial z)\},\quad
+ z=\dot V_*/V_*'.
+\]
+The second formula is at a solution for one step, with an arbitrary
+assigned first parameter derivative. The explicit shift derivatives
+contribute $a_t-T_{-t}a_t=\partial b$.
+These are the unscaled identities of \cite[(1)]{Joint}.
+
+Fix a reduced $t_0=2\pi l/q$ with $q\le N$ and
+$|t_0-\alpha|<d-2\delta$. At this step put
+$V_j=V(y+jt_0,t_0)$ and use nodes $V_j+V_j'\xi_j$,
+$\xi_0=\xi_q=0$. Weight each interior stationary equation by
+$V_j'$. At zero its derivative in the node corrections is
+\[
+ a_j(\xi_{j+1}-\xi_j)-a_{j-1}(\xi_j-\xi_{j-1})
+       +\big(E'-V''E/V'\big)_j\xi_j ,
+ \qquad a_j=a_{t_0}(V)(y+jt_0).
+\]
+The first two terms have inverse norm $O(q^2)$ in the maximum norm.
+Indeed summing once determines the fluxes up to a constant, which
+is fixed by the vanishing sum of the increments since
+$|\sum_j 1/a_j|\ge c q$. The potential is $O(\epsilon/\delta)$ on
+$Y_1$. The nonlinear remainder is uniformly quadratic since each
+equation involves only three nodes and bounded first derivatives as
+weights. A Neumann series and contraction give holomorphic
+corrections of size $O(q^2\epsilon)$ there, real on the real axis.
+
+For real $y$ the resulting chain starts in the band and has base
+increment $2\pi l$ at the return. By the periodic graph property
+it closes in momentum as well. Inverting $V(\cdot,t_0)$ at the nodes
+gives phases $y_j=y+jt_0+O_P(\epsilon)$ on $Y_2$.
+Indeed $V'$ has real part bounded below, so on disks of radius
+$\delta/2$ about the old phases the boundary images stay at
+distance at least $c\delta$ from the center images.
+On the real axis the phases are iterates of the same lift $y_1$,
+with $y_q=y+2\pi l$. Hence
+\[
+ G(y)=q^{-1}\sum_{j=0}^{q-1}(y_j-jt_0),\qquad
+ G(y_1)=G(y)+t_0 .
+\]
+On $Y_3$, $G-\id$ and its derivative are $O_P(\epsilon)$.
+Inverting on $Y_4$ gives an exact lift
+$V_*=V(G^{-1},t_0)$ there by the real identity and continuation.
+
+Initially assign $\dot V_*=V_t(\cdot,t_0)$.
+The resulting $\dot E_*$ is $O_P(\epsilon)$ on $Y_6$ by Cauchy
+applied to $E$ and the change of lift $V_*-V=O_P(\epsilon)$.
+Indeed all terms involving the assigned derivative or its spatial
+derivatives cost at most fixed powers of $P$. For the cyclic mean
+$\Pi=q^{-1}\sum_{j=0}^{q-1}T_{jt_0}$ the differentiated identity gives
+$\Pi\dot E_*=0$.
+On $\ker\Pi$ the operator $\partial$ has inverse
+$q^{-1}\sum_{j=0}^{q-1}j T_{(j+1/2)t_0}$ by telescoping.
+With $h=-\partial^{-1}\dot E_*$ solve
+\[
+ \partial z_1=b_*^{-1}
+     \left(h-\frac{\Pi(b_*^{-1}h)}{\Pi(b_*^{-1})}\right).
+\]
+The right side has zero cyclic mean and the denominator stays
+bounded away from zero by the small change of lift.
+Adding $V_*'z_1$ to the assigned derivative kills the residual jet,
+at cost $O_P(\epsilon)$.
+
+At $t_0$ define the value and first derivative of $w$ by requiring
+$V+V'w$ to have the corrected jet. Both are $O_P(\epsilon)$.
+Taylor expansion in the lift now gives, with $g=b\partial w$,
+\begin{equation}\label{eq:finish-compat}
+ E+\partial g=O_P(\epsilon^2),\qquad
+ \frac{\dd}{\dd t}(E+\partial g)=O_P(\epsilon^2)
+ \quad\text{on }Y_{10}.
+\end{equation}
+In fact $(Ew)'$ and its parameter derivative contain two small
+factors, as does the differentiated quadratic remainder, including
+terms differentiated through the shifts. These jets are assigned
+separately at each rational parameter.
+
+\paragraph{Two divisions.}
+We record the estimates from \cite[(3)--(4)]{Joint} in these widths.
+For a mean-zero function $W$ bounded by $M$ on $D_j^\nu$ with
+$\nu=1$ or $1/2$, retain the modes $0<|n|\le N$.
+For each such mode take the zeros $t_i=2\pi i/n$, $i\in\ZZ$,
+of $d_n(t)=2\ii\sin(nt/2)$ satisfying
+$|t_i-\alpha|<d-k\delta$. Suppose
+$|W_n(t_i)|\le\eta e^{-|n|(S-l_0\delta)}$ with
+$k\ge j+1$ and $l_0\ge j$. Set
+\[
+ R_n(t)=\sum_i W_n(t_i)
+  \frac{\sin(n(t-t_i)/2)}{n(t-t_i)/2},\qquad
+ H_n=(W_n-R_n)/d_n ,
+\]
+and set the other coefficients of $H$ to zero. For any fixed integer
+$J>\max(l_0,k+1)$,
+\[
+ \sup_{D_J^{\nu-1/2}} |H|=O_P(M+\eta),\qquad
+ \sup_{D_J^\nu}|\partial H-W|=O_P(\eta+M e^{-N\delta}).
+\]
+Indeed the interpolant removes all poles in the smaller disk.
+Its kernels cost at most $e^{|n\Im t|/2}$, with real derivatives
+bounded by $|n|$ on the real axis. Outside disks of radius
+$\min(\delta,1/N)/4$ about the zeros the inverse divisor costs
+$CP e^{-|n\Im t|/2}$. On disks meeting the smaller domain the
+maximum principle gives the same coefficient estimates since the
+exponents change by bounded amounts. Combining these bounds with
+$|W_n|\le M e^{-|n|(S-j\delta-\nu|\Im t|)}$ and summing proves the
+first estimate. The second follows by summing the interpolants and
+the omitted tail. The number of centers per mode is $O(1+N)$.
+
+First use $W=-E$, $(j,\nu,l_0,k,J)=(0,1,10,3,11)$.
+At a retained zero, \eqref{eq:finish-compat} gives the required
+estimate with $\eta=O_P(\epsilon^2)$. For this output $H$ form
+\[
+ B=b^{-1}(H+\lambda),\qquad
+ \lambda=-\av{b^{-1}H}/\av{b^{-1}} .
+\]
+We have $B=O_P(\epsilon)$ on $D_{12}^{1/2}$ with zero mean.
+At each reduced $t_0$ as above with $|t_0-\alpha|<d-14\delta$,
+compare $H$ with the jet $g$ via
+\[
+ d_n(H_n-g_n)=-(E+\partial g)_n-R_n .
+\]
+For retained modes the right side and its first jet are
+$O_P(\epsilon^2 e^{-|n|(S-10\delta)})$ by
+\eqref{eq:finish-compat} and the real derivative estimate on the
+interpolant. If $d_n(t_0)\ne0$, its modulus is at least $c/q$.
+At a zero differentiate instead, using $|d_n'(t_0)|=|n|$.
+This controls the value of $H_n-g_n$ in either case.
+The omitted tail of $g$ costs $O_P(\epsilon e^{-3N\delta})$
+on $Y_{13}$. There we get
+\[
+ H=g-\av{g}+O_P(\epsilon^2),\qquad
+ B=\partial w+O_P(\epsilon^2),
+\]
+since $\av{b^{-1}g}=0$. At a zero of $d_n$ the corresponding
+coefficient of $\partial w$ is zero. Thus the second division,
+with $W=B$ and $(j,\nu,l_0,k,J)=(12,1/2,13,15,17)$, again has
+$\eta=O_P(\epsilon^2)$. Its output $v$ is $O_P(\epsilon)$ on
+$D_{17}^0$ and $\partial v-B=O_P(\epsilon^2)$ on $D_{17}^{1/2}$.
+Consequently $E+\partial(b\partial v)=O_P(\epsilon^2)$ on
+$D_{18}^1$. Taking $U=V'v$ gives \eqref{eq:finish-step} by the
+linearization, Cauchy and the quadratic Taylor remainder.
+All divisions and mean adjustments preserve real symmetry.
+
+\subsection*{Convergence and identification}
+Start with $S=c_1s$, $d=c_2s^2$ inside the preceding domains,
+using smaller fixed constants to allow for all shifts. Use
+$\epsilon_i=d^{m_0(3/2)^i}$, $\delta_i=d\,2^{-i}/256$ and
+$N_i=\lceil\delta_i^{-1}\log(1/\epsilon_i)\rceil$ at step $i\ge0$,
+subtracting $20\delta_i$ from both current widths after that step.
+Fix $m_0$ large compared with the exponent in \eqref{eq:finish-step}
+and the smallness condition. The preceding construction with any
+fixed $m>2m_0$ gives the initial error bound for $s$ small enough.
+The polynomial exponents use only the fixed number of operations
+in the step, independently of $m$. Since
+$P_i\le C_{m_0}d^{-2}3^i$, we have
+$CP_i^B\epsilon_i^{1/2}<1$ uniformly for small $d$.
+This gives the next error bound. The corrections and their first
+spatial derivatives sum to $o(d^2)$, preserving the fixed margins
+with room to spare. The surviving widths exceed $S/2,d/2$.
+Cauchy gives $o(d)$ for the change in first parameter derivative
+on the half-widths. Thus the limiting analytic lift $V$ solves
+$E_t(V)=0$.
+
+For real arguments put
+\[
+ \Phi(y,t)=\big(V(y,t),L_1(V,T_t V)\big),\qquad z=V_t/V'.
+\]
+The Euler equation gives $F\circ\Phi(y,t)=\Phi(y+t,t)$.
+Direct differentiation gives
+$\det D\Phi=a_t(V)(1+\Delta_t z)$. By area preservation this
+determinant is invariant under $y\mapsto y+t$, hence independent
+of $y$ at irrational steps and then at every step by continuity.
+Dividing by $a_t(V)$ and averaging yields
+\[
+ \det D\Phi=\frac{1}{\av{1/a_t(V)}}>0 .
+\]
+Since $V$ is increasing of degree one, the momentum at fixed base
+has strictly positive derivative $\det D\Phi/V'$ in $t$.
+This gives an analytic chart. Its rational circles are exactly the
+periodic graphs by uniqueness in the band. Continuity identifies
+all the remaining circles, including the given irrational one.
+This proves Theorem~\ref{thm:main}.
+\section{A single invariant graph}\label{sec:single}
+
+We prove Theorem~\ref{thm:single}. Here the step is fixed at
+$\alpha$. We can dispense with all neighboring graphs when the
+two divisions have suitable bounds along a sequence of scales.
+
+\paragraph{Choice of scales.}
+For an integer $Q\ge1$ and fixed $c>0$, $\tau\ge2$, require
+\begin{equation}\label{eq:single-scale}
+ \operatorname{dist}(n\alpha,2\pi\ZZ)
+        \ge \frac{c}{Q(1+n/Q)^\tau}\qquad(n\ge1).
+\end{equation}
+This condition excludes the rational steps, for which the left side
+vanishes at some $n\ge1$.
+Already for $\tau=2$ and each $Q$, the normalized measure of the set of $\alpha$ in
+$\TT$ failing this test is at most
+\[
+        \sum_{n\ge1}\frac{c}{\pi Q(1+n/Q)^2}\le c/\pi ,
+\]
+since multiplication by $n$ preserves normalized measure.
+The set failing for every sufficiently large $Q$ has measure at
+most $c/\pi$ as well. Taking $c\downarrow0$ along a sequence
+proves that almost every step admits a fixed $c>0$ and arbitrarily
+large $Q$ satisfying \eqref{eq:single-scale} with $\tau=2$.
+
+\paragraph{Dimension of the exceptional set.}
+Allowing $\tau$ to depend on the step gives a stronger conclusion.
+Write $\theta$ for the fractional part of $\alpha/(2\pi)$, assumed
+irrational, and $p_j/q_j$ for its regular continued fraction
+convergents. We claim that
+\[
+     \limsup_{j\to\infty}j^{-1}\log q_j<\infty
+     \quad\Longrightarrow\quad
+     \text{\eqref{eq:single-scale} holds for arbitrarily large $Q$
+     with fixed $c,\tau$.}
+\]
+Recall that for digits $a_j\ge1$ the columns $(p_j,q_j)$ satisfy
+the recurrence
+\[
+ (p_j,q_j)=a_j(p_{j-1},q_{j-1})+(p_{j-2},q_{j-2})
+\]
+from $(p_{-1},q_{-1})=(1,0)$, $(p_0,q_0)=(0,1)$.
+Consecutive columns have determinant $\pm1$. Substituting the
+remaining tail $0<u<1$ gives
+$\theta=(p_j+u p_{j-1})/(q_j+u q_{j-1})$.
+Thus all numbers sharing the first $j$ digits lie in an interval of
+length at most $q_j^{-2}$, with one endpoint $p_j/q_j$.
+
+Choose $H$ greater than the displayed limsup. The sequence
+$\log q_j-Hj$ tends to $-\infty$, so it attains its maximum on
+every tail. In particular there are arbitrarily large $k$ for which
+$q_m\le q_k\exp(H(m-k))$ for all $m\ge k$. Set $Q=q_k$.
+Given $n\ge1$ choose the first $m\ge k$ with $q_m\ge2n$.
+Comparison with the reduced fraction $p_m/q_m$ gives
+\[
+ \operatorname{dist}(n\theta,\ZZ)
+               \ge q_m^{-1}-nq_m^{-2}\ge (2q_m)^{-1}.
+\]
+If $m>k$, then $2n>q_{m-1}\ge Q\,2^{\lfloor(m-1-k)/2\rfloor}$
+since $q_{j+2}\ge2q_j$. Hence $q_m\le C_H Q(1+n/Q)^\tau$
+for $\tau=\max(2,2H/\log 2)$, also valid for $m=k$.
+This proves the claim.
+
+For any $\sigma>1/2$ choose $0<\xi<2\sigma-1$.
+The sum of the $\sigma$ powers of the lengths of the order $j$
+intervals with $q_j>e^{Aj}$ is at most
+\[
+ e^{-(2\sigma-1-\xi)Aj}
+ \sum_{a_1,\ldots,a_j\ge1} q_j^{-1-\xi}
+ \le e^{-(2\sigma-1-\xi)Aj}
+        \left(\sum_{a\ge1} a^{-1-\xi}\right)^j ,
+\]
+using $q_j\ge a_1\cdots a_j$. Fix $A$ large enough that this is
+summable in $j$. The set where the limsup is infinite is covered
+by these intervals with arbitrarily large starting order, so its
+$\sigma$-dimensional Hausdorff measure is zero. This proves the
+dimension bound $1/2$, since rational steps form a countable set.
+
+\paragraph{Two exact divisions.}
+Fix a step satisfying \eqref{eq:single-scale} along an unbounded
+sequence and put $s=1/Q$ on that sequence. For $K\ge1$
+the points $n\alpha$ with $|n|\le KQ$, including $0$, are pairwise
+separated modulo $2\pi$ by at least $c/(Q(1+2K)^\tau)$.
+Ordering distances from zero on each side gives
+\[
+   \sum_{0<|n|\le KQ}|e^{\ii n\alpha}-1|^{-2}
+                       \le C_{c,\tau} Q^2(1+K)^{2\tau} .
+\]
+For $0<\eta<1$, summing over the first block $|n|\le Q$ and
+dyadic blocks beyond it yields
+\[
+   \sum_{n\ne0}\frac{e^{-2\eta s|n|}}{|e^{\ii n\alpha}-1|^2}
+                       \le C_{c,\tau} Q^2\eta^{-2\tau}.
+\]
+Consequently each zero-mean inverse of $\nabla_\alpha$ or
+$\Delta_\alpha$ costs at most $C_{c,\tau} Q\eta^{-\tau}$ from $L^1$ to
+$L^2$ and from $L^2$ to supremum norm, on losing $\eta s$ of strip
+width. Indeed for each output row use the input row $\eta s$
+lower for positive modes and $\eta s$ higher for negative modes.
+The first estimate follows by bounding each input coefficient by
+the row $L^1$ norm and applying Parseval to the output. For the
+second use Parseval on the input and Cauchy--Schwarz in the
+output series.
+
+\paragraph{Iteration at fixed step.}
+Start with Lemma~\ref{lem:smooth}. At each stage write
+\[
+ E_\alpha(V)=\nabla_\alpha A+R,\qquad
+ \|A\|_2\le s^2\lambda,\qquad \|R\|_1\le s^3\lambda .
+\]
+The mean of $R$ is zero. Write $a=a_\alpha(V)$. With $\eta s$
+the total width loss at this stage, use fixed fractions of this
+loss to solve
+\[
+ \nabla_\alpha H=-R,\quad
+ D=a^{-1}(H-A+C),\quad \av{D}=0,\quad
+ \Delta_\alpha w=D .
+\]
+Take $H,w$ of mean zero. The constant $C$ exists since
+$\Re\av{a^{-1}}$ is bounded below. The two estimates give
+\[
+ \|H\|_2+\|D\|_2\le C_{c,\tau}'\eta^{-\tau}s^2\lambda,\qquad
+ \|w\|_\infty\le C_{c,\tau}'\eta^{-2\tau}s\lambda .
+\]
+In particular $\nabla_\alpha(A+aD)+R=0$ exactly.
+
+Apply the change $V\mapsto V\circ(\id+w)$ and the quadratic
+estimate \eqref{eq:quad} of Section~\ref{sec:scaled} at fixed
+step. This estimate only uses the analytic action and strip
+bounds. Here the shifts are real and preserve every strip.
+The displacement bounds $\|w\|_\infty$ and
+$\|D\|_\infty\le 2\|w\|_\infty$ suffice to fit all compositions
+within the width loss. Thus the proof of \eqref{eq:quad} uses
+only powers of $\eta^{-1}$ in the scaled bounds, with no
+smallness requirement on $s$ relative to $\eta$. There is no
+parameter derivative or rational compatibility to check.
+With constants $C_*,B$ independent of $Q$,
+increasing them if necessary, the new error parameter is at most
+$C_*\eta^{-B}\lambda^2$ provided $C_*\eta^{-B}\lambda$ is small.
+The changes in the lift divided by $s$ and in its first derivative
+are at most $C_*\eta^{-B}\lambda$ by Cauchy's estimate.
+
+Take $\eta_j=2^{-j-2}$, $j\ge0$. For a sufficiently small fixed
+$\lambda_0>0$ the bounds close with
+$\lambda_j=\lambda_0^{(3/2)^j}$ since
+$C_*\eta_j^{-B}\lambda_j^{1/2}$ is uniformly small.
+The summed changes can be made arbitrarily small, preserving
+the bounds on the derivatives, mixed coefficient and reciprocals,
+and the fixed analytic neighborhood of the action arguments.
+Lemma~\ref{lem:smooth} supplies this initial smallness by choosing
+one sufficiently large admissible $Q$. The limit has width at
+least $s/2$ and solves the Euler equation by convergence on smaller
+strips. In particular convergence of the residual in the stated
+integral norms suffices by the holomorphic mean value bound.
+
+The limiting lift $\widehat V$ has positive derivative.
+Together with $L_1(\widehat V,T_\alpha\widehat V)$ it therefore
+parametrizes an analytic invariant graph with the given rotation.
+The graph lies arbitrarily close to the original one for large
+$Q$. If the two were disjoint, positive twist would strictly order
+their base successors. In the original rotation coordinate the new
+successor would then differ from translation by $\alpha$ by a
+uniform amount of one sign, which changes the rotation number.
+Thus they intersect, and minimality gives equality. Finally
+$V_0^{-1}\circ\widehat V$ commutes with an irrational rotation and
+is a translation. Hence $V_0$ itself is analytic.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{Arnaud}
+M.-C. Arnaud, \emph{Three results on the regularity of the curves
+that are invariant by an exact symplectic twist map},
+\href{https://www.numdam.org/article/PMIHES_2009__109__1_0.pdf}{Publ. Math. IHES 109 (2009), 1--17}.
+\bibitem{AZ}
+M.-C. Arnaud and M. Zavidovique,
+\emph{Actions of symplectic homeomorphisms/diffeomorphisms on
+foliations by curves in dimension 2},
+\href{https://arxiv.org/abs/2011.01546}{arXiv:2011.01546}, 2020.
+\bibitem{Analytic}
+B. Chen, \emph{Analyticity of a billiard table from an interior
+band}, \href{https://github.com/bochencs/pc12138-interior-caustic-annulus-analyticity-algebraic-rigidity/blob/96a097f0908ef105642ff08e9149180e5cb775b0/modules/ANALYTIC-12138.md}{module ANALYTIC-12138} of the public GitHub repository
+\emph{pc12138-interior-caustic-annulus-analyticity-algebraic-rigidity}, 2026.
+\bibitem{Joint}
+B. Chen, \emph{A local analytic integral at every rational leaf
+of a filled twist band}, \href{https://github.com/bochencs/pc12138-interior-caustic-annulus-analyticity-algebraic-rigidity/blob/96a097f0908ef105642ff08e9149180e5cb775b0/modules/JOINT-12138.md}{module JOINT-12138} of the same repository, 2026.
+\bibitem{Phase}
+OpenAI, \emph{Continuous phase foliations create analytic caustic
+collars}, September 24, 2026,
+\href{https://github.com/openai/math/tree/main/preprints/Continuous-Phase-Foliations-Create-Analytic-Caustic-Collars-September-24-2026}{preprint}.
+\bibitem{Collar}
+OpenAI, \emph{Rigidity of smooth billiards with a continuous caustic
+collar}, September 24, 2026,
+\href{https://github.com/openai/math/tree/main/preprints/Rigidity-of-Smooth-Billiards-with-a-Continuous-Caustic-Collar-September-24-2026}{preprint}.
+\end{thebibliography}
+
+\end{document}
