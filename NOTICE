@@ -1,0 +1,11 @@
+This distribution includes adapted Lean code.
+
+lean/TwistBand/Complexification.lean contains real-slice and complexification results from https://github.com/google-deepmind/formal-papers/blob/829bf655c57354b315b04986a4be2a6d4e7388a4/PaperLib/Analysis/Analytic/PartialDeriv.lean by Google DeepMind. Imports and section boundaries have been adjusted. This material retains the Apache License 2.0 in lean/licenses/Apache-PaperLib.txt.
+
+The following files are from https://github.com/TauCetiProject/TauCeti/tree/040e460d13a512f97280ca701265d75f71114490 and remain under the Apache License 2.0 in lean/licenses/Apache-TauCeti.txt. Copyright (c) 2026 The Tau Ceti contributors.
+
+lean/TauCeti/Analysis/SpecialFunctions/Pow/Integral.lean
+lean/TauCeti/MeasureTheory/Integral/Marcinkiewicz/Basic.lean
+lean/TauCeti/MeasureTheory/Integral/MaximalFunction.lean
+
+The first two files have adjustments to the proofs of almost-everywhere equalities for Lean 4.37.1.

@@ -1,0 +1,19 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "TwistBand.Results.chart",
+    "TwistBand.Results.band",
+    "TwistBand.Results.single",
+    "TwistBand.Results.regularity",
+    "TwistBand.Results.smoothing",
+    "TwistBand.Results.scaled"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
